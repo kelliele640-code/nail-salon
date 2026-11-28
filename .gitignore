@@ -5,16 +5,28 @@
 
 # Secrets
 .env*
+!.env.example
+*.pem
 
-# Dependencies and builds (if added later)
-node_modules/
-dist/
-.netlify/
+# Dependencies
+/node_modules
+
+# Next.js build output
+/.next/
+/out/
+/build
+*.tsbuildinfo
+next-env.d.ts
+
+# Debug logs
+npm-debug.log*
+
+# Hosting
 .vercel/
+.wrangler/
+# OpenNext (Cloudflare) build output
+.open-next/
+.dev.vars*
 
 # Local editor/agent config
 .claude/
-
-# Cloudflare Workers: local cache and local secrets (never commit these)
-.wrangler/
-.dev.vars*

@@ -1,0 +1,47 @@
+/* Tailwind theme + utilities, without Tailwind's base reset (preflight), so the original design is untouched.
+   site.css is unlayered, so where both set the same property on an element, site.css wins. */
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+
+@import "./site.css";
+
+/* Salon colours and fonts as Tailwind names: bg-linen, text-ink, border-line, font-display, ... */
+@theme inline {
+  --color-paper: var(--paper);
+  --color-linen: var(--linen);
+  --color-sand: var(--sand);
+  --color-ink: var(--ink);
+  --color-taupe: var(--taupe);
+  --color-espresso: var(--espresso);
+  --color-gold: var(--gold);
+  --color-line: var(--line);
+  --color-on-dark: var(--on-dark);
+  --color-open: var(--open);
+  --color-closed: var(--closed);
+  --font-display: var(--f-display);
+  --font-body: var(--f-body);
+}
+
+/* Self-hosted fonts from next/font, with the original fallbacks */
+:root {
+  --f-display: var(--font-cormorant), "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  --f-body: var(--font-jost), "Avenir Next", "Helvetica Neue", Arial, sans-serif;
+}
+
+/* Booking and gift card choices were divs in the static mock-up; they are buttons now.
+   Zero specificity, so every rule in site.css still applies on top. */
+:where(button.opt, button.tech, button.day, button.slot, button.gc) {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  margin: 0;
+  padding: 0;
+  text-align: inherit;
+  width: 100%;
+  cursor: pointer;
+}
+:where(button.day:disabled, button.slot:disabled) {
+  cursor: not-allowed;
+}

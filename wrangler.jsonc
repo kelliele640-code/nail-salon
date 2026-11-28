@@ -1,12 +1,26 @@
-// Cloudflare Workers settings. The site is plain files with no build step:
-// Cloudflare publishes this folder as-is (minus what .assetsignore lists).
+// Cloudflare Workers settings for the Next.js site, built with the OpenNext adapter.
+// Build: `npm run deploy` (or Cloudflare Workers Builds, see README > Hosting).
 {
   "$schema": "node_modules/wrangler/config-schema.json",
+  // Same Worker as the old static site, so pedinnailshoward.com keeps pointing at it.
   "name": "nail-salon",
+  "main": ".open-next/worker.js",
   "compatibility_date": "2026-11-01",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
   "assets": {
-    "directory": ".",
-    // Missing pages show 404.html with a real 404 status.
-    "not_found_handling": "404-page"
-  }
+    "directory": ".open-next/assets",
+    "binding": "ASSETS"
+  },
+  "services": [
+    // Self-reference the adapter uses for caching. Must match "name" above.
+    { "binding": "WORKER_SELF_REFERENCE", "service": "nail-salon" }
+  ],
+  // Non-secret settings. The two secrets (SUPABASE_SECRET_KEY, RESEND_API_KEY) are set in the
+  // Cloudflare dashboard: Workers & Pages → nail-salon → Settings → Variables and Secrets → type "Secret".
+  "vars": {
+    "NEXT_PUBLIC_SUPABASE_URL": "https://xmqopauctjxdzsaxmqis.supabase.co",
+    "RESEND_FROM": "Pedi N Nails Howard <info@pedinnailshoward.com>",
+    "SALON_NOTIFY_EMAIL": "info@pedinnailshoward.com"
+  },
+  "observability": { "enabled": true }
 }
