@@ -15,7 +15,7 @@ Last updated: 2026-12-15
 | M2. Salon gives real content | TBD | Not started |
 | M3. Accounts and services set up | TBD | In progress |
 | M4. Final checks | TBD | Not started |
-| M5. Launch (Phase 1) | TBD | Not started |
+| M5. Launch (Phase 1) | TBD | In progress |
 | M6. Growth (Phase 2) | TBD | Later |
 | M7. Loyalty (Phase 3) | TBD | Later |
 
@@ -27,7 +27,8 @@ Last updated: 2026-12-15
 | 2026-11-08 | Draft published at pedinnailshoward.com, hidden from search engines |
 | 2026-11-17 | Copy, menu order and mobile-first updates from feedback rounds 1–3 |
 | 2026-11-19 | Hosting moved from GitHub Pages to Cloudflare Workers |
-| 2026-11-28 | Site rebuilt in Next.js with Supabase (saves forms) and Resend (sends emails), on branch `nextjs-migration` |
+| 2026-11-28 | Site rebuilt in Next.js with Supabase (saves forms) and Resend (sends emails), and merged into `main` (deploys to Cloudflare) |
+| 2026-12-15 | This roadmap added |
 
 ## M2. Salon gives real content
 
@@ -71,7 +72,7 @@ Last updated: 2026-12-15
 
 | Task | Owner | Target | Done |
 |---|---|---|---|
-| Merge `nextjs-migration` into `main` (deploys to Cloudflare) | Dev | TBD | [ ] |
+| Merge `nextjs-migration` into `main` (deploys to Cloudflare) | Dev | 2026-11-28 | [x] |
 | Remove `<DemoBar />` and the `robots` line from `app/layout.tsx` so search engines can find the site | Dev | TBD | [ ] |
 | Website link added to the Instagram bio and Google Business Profile | Salon | TBD | [ ] |
 | Review link added to the message clients get after a visit | Salon | TBD | [ ] |
