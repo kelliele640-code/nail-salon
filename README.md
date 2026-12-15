@@ -56,9 +56,21 @@ Hours, services, prices, technicians, shades and contact details live in **[`lib
 - `hours`: opening hours for each day. "Open now / Closed" uses the Toronto time zone.
 - `menu`: categories and services: name, minutes, price, description, and `from: true` when the price depends on length or design.
 - `technicians`: who can be picked on the booking page.
-- `heroImage` / `heroVideo`: homepage background, from `/public`.
 
 Page text (reviews, FAQ, team bios, articles) is in each page's file under [`app/`](app/).
+
+## Photos and video
+
+Every photo slot on the site has a shot code from the **Shot list** tab of the Google Sheet in the Drive folder (H1 = homepage hero, H2 = hero video, G01–G16 = gallery sets, T1–T4 = team portraits, A1–A2 = about, J1–J3 = journal, B1–B2 = logo and share image). Until a slot's file is added, it shows the drawn placeholder.
+
+To add or replace media:
+
+1. Put the originals in a folder, each named by its code: `H1.jpg`, `G01.jpeg`, `T1-linh.jpg`, `H2.mp4`. HEIC from an iPhone works too.
+2. Run `node scripts/media.mjs <that-folder>` (needs ImageMagick and ffmpeg). It writes resized WebP photos (480/960/1600 px wide, location data stripped) and a compressed, silent MP4 with a poster to `public/media/`, and records them in `lib/media-manifest.json`.
+3. Check the alt text for that code in [`lib/media.ts`](lib/media.ts) and edit it to describe the real photo.
+4. Commit and open a pull request. Merging to `main` publishes.
+
+File names include a short hash of the original, so a replaced photo never shows an old cached copy.
 
 ## Project layout
 
@@ -69,6 +81,8 @@ Page text (reviews, FAQ, team bios, articles) is in each page's file under [`app
 | `app/globals.css` | Loads Tailwind (theme + utilities, no base reset) and maps the salon colours to Tailwind names (`bg-linen`, `text-ink`, `font-display`, …) |
 | `components/` | Header, footer, mobile bar, booking/contact/gift card forms, and other shared pieces |
 | `lib/salon.ts` | Salon data and helpers |
+| `lib/media.ts`, `lib/media-manifest.json` | Which photo goes in which slot, alt text, and the generated file list |
+| `scripts/media.mjs` | Resizes and compresses new photos and video |
 | `lib/server/` | Supabase client, emails and input checks. Server only |
 | `supabase/schema.sql` | Database tables |
 | `legacy/` | The old static HTML site, kept for reference. Not used by the app |

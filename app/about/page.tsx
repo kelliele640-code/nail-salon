@@ -20,7 +20,7 @@ export default function AboutPage() {
       </section>
       <section className="band" style={{ paddingTop: 0 }}>
         <div className="wrap two-col">
-          <div className="story-img"><Ph b1="#EADBD0" b2="#A88B7A" hand={{ polish: "#F1D9D3", x: "24%", w: "52%", r: "-12deg", y: "-12%" }} tag="Photo of the salon" /></div>
+          <div className="story-img"><Ph photo="A1" priority b1="#EADBD0" b2="#A88B7A" hand={{ polish: "#F1D9D3", x: "24%", w: "52%", r: "-12deg", y: "-12%" }} tag="Photo of the salon" /></div>
           <div className="prose">
             <h2 style={{ marginTop: 0 }}>Our story</h2>
             <p>Pedi N Nails Howard opened in [year] with a simple idea: a nail appointment should feel like time off, not another errand. We kept the room quiet, the chairs comfortable and the schedule loose enough that nobody feels rushed.</p>
@@ -47,9 +47,9 @@ export default function AboutPage() {
         <div className="wrap">
           <div className="sec-head"><p className="label">The room</p><h2>Come in and sit down.</h2></div>
           <div className="room">
-            <figure><Ph b1="#EFE3D8" b2="#B49580" tag="Photo of manicure stations" /><h3>Manicure stations</h3><p>Stations face the polish wall, so you can choose your shade from your seat.</p></figure>
-            <figure><Ph b1="#EDE3D6" b2="#A99480" tag="Photo of pedicure chairs" /><h3>Pedicure lounge</h3><p>Deep massage chairs, warm soaks and fresh liners for every guest.</p></figure>
-            <figure><Ph b1="#F2E6D6" b2="#B99A6C" tag="Photo of the front desk" /><h3>Front desk</h3><p>Where we keep your loyalty card and your favourite shade on file.</p></figure>
+            <figure><Ph photo="H3" sizes="(max-width: 760px) 100vw, 33vw" b1="#EFE3D8" b2="#B49580" tag="Photo of manicure stations" /><h3>Manicure stations</h3><p>Stations face the polish wall, so you can choose your shade from your seat.</p></figure>
+            <figure><Ph photo="H4" sizes="(max-width: 760px) 100vw, 33vw" b1="#EDE3D6" b2="#A99480" tag="Photo of pedicure chairs" /><h3>Pedicure lounge</h3><p>Deep massage chairs, warm soaks and fresh liners for every guest.</p></figure>
+            <figure><Ph photo="A2" sizes="(max-width: 760px) 100vw, 33vw" b1="#F2E6D6" b2="#B99A6C" tag="Photo of the front desk" /><h3>Front desk</h3><p>Where we keep your loyalty card and your favourite shade on file.</p></figure>
           </div>
         </div>
       </section>

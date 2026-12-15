@@ -24,10 +24,7 @@ export const SALON = {
   instagramHandle: "@pedinnailshoward",
   facebook: "https://www.facebook.com/",
 
-  // Homepage hero background. Leave empty to keep the drawn placeholder.
-  // heroVideo: a short, silent .mp4 loop in /public. heroImage: shown while the video loads, and on its own if no video.
-  heroVideo: "",
-  heroImage: "",
+  // Photos and video (homepage hero included) live in lib/media.ts.
 
   hours: [
     ["Sunday", "10:00", "18:00"],
@@ -41,10 +38,10 @@ export const SALON = {
 
   // Technicians offered on the booking page. "Any" means no preference.
   technicians: [
-    { name: "Linh", focus: "Nail art", b1: "#EADBD0", b2: "#A88B7A" },
-    { name: "Kim", focus: "Acrylics", b1: "#EDE3D6", b2: "#A99480" },
-    { name: "Tony", focus: "Pedicures", b1: "#E3E6DA", b2: "#8E9C83" },
-    { name: "Mai", focus: "Gel-X", b1: "#F2E6D6", b2: "#B99A6C" },
+    { name: "Linh", portrait: "T1" as const, focus: "Nail art", b1: "#EADBD0", b2: "#A88B7A" },
+    { name: "Kim", portrait: "T2" as const, focus: "Acrylics", b1: "#EDE3D6", b2: "#A99480" },
+    { name: "Tony", portrait: "T3" as const, focus: "Pedicures", b1: "#E3E6DA", b2: "#8E9C83" },
+    { name: "Mai", portrait: "T4" as const, focus: "Gel-X", b1: "#F2E6D6", b2: "#B99A6C" },
   ],
 
   // id: used in links (/services#id). min: minutes. price: dollars.

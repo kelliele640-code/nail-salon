@@ -133,7 +133,7 @@ export function BookingForm() {
               </button>
               {SALON.technicians.map((t) => (
                 <button key={t.name} type="button" className={"tech" + (tech === t.name ? " on" : "")} aria-pressed={tech === t.name} onClick={() => setTech(t.name)}>
-                  <Ph className="portrait" b1={t.b1} b2={t.b2} /><b>{t.name}</b><small>{t.focus}</small>
+                  <Ph photo={t.portrait} alt="" sizes="56px" className="portrait" b1={t.b1} b2={t.b2} /><b>{t.name}</b><small>{t.focus}</small>
                 </button>
               ))}
             </div>

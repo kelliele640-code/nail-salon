@@ -45,3 +45,9 @@
 :where(button.day:disabled, button.slot:disabled) {
   cursor: not-allowed;
 }
+
+/* Real photos inside a photo slot (see components/Placeholder.tsx and lib/media.ts). */
+.ph.has-photo { background: var(--linen); }
+.ph.has-photo > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.hero .ph.has-media > img { z-index: 0; }
+.ph.has-photo.portrait::before, .ph.has-photo.portrait::after { content: none; }

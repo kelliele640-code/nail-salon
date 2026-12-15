@@ -4,23 +4,27 @@ import { MenuPreview } from "@/components/MenuPreview";
 import { HoursTable, OpenStatus } from "@/components/OpenStatus";
 import { Ph } from "@/components/Placeholder";
 import { SalonMap } from "@/components/SalonMap";
+import { photo, video } from "@/lib/media";
 import { SALON, tel } from "@/lib/salon";
 
 const onDarkLine = { color: "var(--on-dark)", borderColor: "rgba(251,246,239,.7)" };
-const hasHeroMedia = Boolean(SALON.heroImage || SALON.heroVideo);
+// Homepage hero: photo H1 and/or silent video H2 from lib/media.ts.
+const heroPhoto = photo("H1");
+const heroVideo = video("H2");
+const hasHeroMedia = Boolean(heroPhoto || heroVideo);
 
 const SHOTS = [
-  { big: true, b1: "#EADBD0", b2: "#A88B7A", hand: { x: "24%", w: "52%", r: "-12deg", y: "-14%", polish: "#F1D9D3", nail: "40%" }, cap: "Long almond nails in milky pink with hand-painted white florals and tiny gold beads." },
-  { b1: "#D8D4D2", b2: "#5E5654", hand: { x: "26%", w: "56%", r: "-18deg", polish: "#C9C9CF", nail: "42%" }, cap: "Silver chrome stilettos with a smoky black fade." },
-  { b1: "#F0DCCB", b2: "#C27E62", hand: { x: "22%", w: "58%", r: "-8deg", polish: "#D2563F" }, cap: "Short square gel in a warm persimmon red." },
-  { b1: "#E3E6DA", b2: "#8E9C83", hand: { x: "24%", w: "56%", r: "-16deg", polish: "#9AAA8C" }, cap: "Soft sage cat-eye on oval nails." },
-  { b1: "#EFE3D8", b2: "#B49580", hand: { x: "24%", w: "56%", r: "-12deg", polish: "#F3EAE2", nail: "38%" }, cap: "Micro French tips on a sheer nude base." },
+  { big: true, b1: "#EADBD0", b2: "#A88B7A", hand: { x: "24%", w: "52%", r: "-12deg", y: "-14%", polish: "#F1D9D3", nail: "40%" }, photo: "G01" as const, cap: "Long almond nails in milky pink with hand-painted white florals and tiny gold beads." },
+  { b1: "#D8D4D2", b2: "#5E5654", hand: { x: "26%", w: "56%", r: "-18deg", polish: "#C9C9CF", nail: "42%" }, photo: "G02" as const, cap: "Silver chrome stilettos with a smoky black fade." },
+  { b1: "#F0DCCB", b2: "#C27E62", hand: { x: "22%", w: "58%", r: "-8deg", polish: "#D2563F" }, photo: "G03" as const, cap: "Short square gel in a warm persimmon red." },
+  { b1: "#E3E6DA", b2: "#8E9C83", hand: { x: "24%", w: "56%", r: "-16deg", polish: "#9AAA8C" }, photo: "G04" as const, cap: "Soft sage cat-eye on oval nails." },
+  { b1: "#EFE3D8", b2: "#B49580", hand: { x: "24%", w: "56%", r: "-12deg", polish: "#F3EAE2", nail: "38%" }, photo: "G05" as const, cap: "Micro French tips on a sheer nude base." },
 ];
 
 const POSTS = [
-  { href: "/article-gel-vs-polish", b1: "#F1E1DA", b2: "#C49A8A", hand: { x: "34%", w: "34%", r: "-10deg", y: "-30%", polish: "#D98A9A" }, cat: "Booking guide", title: "Gel or regular polish? How to choose in two minutes", text: "How long each lasts, how removal works, and which one suits your week.", time: "3 min read" },
-  { href: "/article-acrylic-gelx-dip", b1: "#ECE2D8", b2: "#9E8574", hand: { x: "34%", w: "34%", r: "-14deg", y: "-30%", polish: "#E9CDBE", nail: "44%" }, cat: "Enhancements", title: "Acrylic, Gel-X or dip: which one is right for you?", text: "Strength, feel, upkeep and price, compared side by side.", time: "4 min read" },
-  { href: "/article-nail-shapes", b1: "#E2DCE3", b2: "#7E6C82", hand: { x: "34%", w: "34%", r: "-18deg", y: "-30%", polish: "#4B2B4F", nail: "40%" }, cat: "Nail care", title: "Almond, square, coffin: finding your nail shape", text: "What each shape says, and which ones hold up best for everyday life.", time: "4 min read" },
+  { href: "/article-gel-vs-polish", photo: "J1" as const, b1: "#F1E1DA", b2: "#C49A8A", hand: { x: "34%", w: "34%", r: "-10deg", y: "-30%", polish: "#D98A9A" }, cat: "Booking guide", title: "Gel or regular polish? How to choose in two minutes", text: "How long each lasts, how removal works, and which one suits your week.", time: "3 min read" },
+  { href: "/article-acrylic-gelx-dip", photo: "J2" as const, b1: "#ECE2D8", b2: "#9E8574", hand: { x: "34%", w: "34%", r: "-14deg", y: "-30%", polish: "#E9CDBE", nail: "44%" }, cat: "Enhancements", title: "Acrylic, Gel-X or dip: which one is right for you?", text: "Strength, feel, upkeep and price, compared side by side.", time: "4 min read" },
+  { href: "/article-nail-shapes", photo: "J3" as const, b1: "#E2DCE3", b2: "#7E6C82", hand: { x: "34%", w: "34%", r: "-18deg", y: "-30%", polish: "#4B2B4F", nail: "40%" }, cat: "Nail care", title: "Almond, square, coffin: finding your nail shape", text: "What each shape says, and which ones hold up best for everyday life.", time: "4 min read" },
 ];
 
 export default function Home() {
@@ -29,8 +33,10 @@ export default function Home() {
       {/* HERO */}
       <section className="hero" aria-label="Welcome">
         {hasHeroMedia ? (
-          <div className="ph has-media" aria-hidden="true" style={SALON.heroImage ? { backgroundImage: `url('${SALON.heroImage}')` } : undefined}>
-            {SALON.heroVideo && <video src={SALON.heroVideo} poster={SALON.heroImage || undefined} muted loop autoPlay playsInline />}
+          <div className="ph has-media" aria-hidden="true">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            {heroPhoto && <img src={heroPhoto.src} srcSet={heroPhoto.srcSet} sizes="100vw" width={heroPhoto.width} height={heroPhoto.height} alt="" fetchPriority="high" />}
+            {heroVideo && <video src={heroVideo.src} poster={heroPhoto?.src ?? heroVideo.poster} muted loop autoPlay playsInline preload="metadata" />}
           </div>
         ) : (
           <>
@@ -91,7 +97,7 @@ export default function Home() {
           <div className="gallery">
             {SHOTS.map((s) => (
               <figure key={s.cap} className={"shot" + (s.big ? " big" : "")}>
-                <Ph b1={s.b1} b2={s.b2} hand={s.hand} tag="Your photo" />
+                <Ph photo={s.photo} sizes={s.big ? "(max-width: 760px) 100vw, 50vw" : "(max-width: 760px) 50vw, 25vw"} b1={s.b1} b2={s.b2} hand={s.hand} tag="Your photo" />
                 <figcaption>{s.cap}</figcaption>
               </figure>
             ))}
@@ -109,9 +115,9 @@ export default function Home() {
             <p className="lede">Soft light, unhurried appointments and tools sterilized after every client. Come in, sit down, and take the hour.</p>
           </div>
           <div className="room">
-            <figure><Ph b1="#EDE3D6" b2="#A99480" tag="Photo of manicure stations" /><h3>Manicure stations</h3><p>Six stations facing the polish wall, so you can choose your shade from your seat.</p></figure>
-            <figure><Ph b1="#E6DDD0" b2="#8F7B69" tag="Photo of pedicure chairs" /><h3>Pedicure lounge</h3><p>Deep chairs with massage, warm soaks and fresh, single-use liners for every guest.</p></figure>
-            <figure><Ph b1="#F0E5DA" b2="#B79A86" tag="Photo of polish wall" /><h3>Clean by habit</h3><p>Metal tools are sterilized after every client. Files and buffers are single-use.</p></figure>
+            <figure><Ph photo="H3" sizes="(max-width: 760px) 100vw, 33vw" b1="#EDE3D6" b2="#A99480" tag="Photo of manicure stations" /><h3>Manicure stations</h3><p>Six stations facing the polish wall, so you can choose your shade from your seat.</p></figure>
+            <figure><Ph photo="H4" sizes="(max-width: 760px) 100vw, 33vw" b1="#E6DDD0" b2="#8F7B69" tag="Photo of pedicure chairs" /><h3>Pedicure lounge</h3><p>Deep chairs with massage, warm soaks and fresh, single-use liners for every guest.</p></figure>
+            <figure><Ph photo="H5" sizes="(max-width: 760px) 100vw, 33vw" b1="#F0E5DA" b2="#B79A86" tag="Photo of polish wall" /><h3>Clean by habit</h3><p>Metal tools are sterilized after every client. Files and buffers are single-use.</p></figure>
           </div>
           <div className="hours-line"><b>Open seven days</b><span>Mon–Sat 9:30–7:30 · Sun 10–6</span><OpenStatus /><Link className="link-arrow" href="/about" style={{ marginLeft: "auto" }}>About the salon →</Link></div>
         </div>
@@ -190,7 +196,7 @@ export default function Home() {
           <div className="posts">
             {POSTS.map((p) => (
               <Link key={p.href} className="post" href={p.href}>
-                <Ph b1={p.b1} b2={p.b2} hand={p.hand} />
+                <Ph photo={p.photo} sizes="(max-width: 760px) 100vw, 33vw" b1={p.b1} b2={p.b2} hand={p.hand} />
                 <span className="cat">{p.cat}</span>
                 <h3>{p.title}</h3>
                 <p>{p.text}</p>
