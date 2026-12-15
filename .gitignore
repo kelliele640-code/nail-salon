@@ -30,3 +30,6 @@ npm-debug.log*
 
 # Local editor/agent config
 .claude/
+
+# Private local notes (public repo: never commit)
+.AnhTuan/
