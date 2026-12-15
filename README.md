@@ -110,9 +110,4 @@ Next.js "Cache Components" mode is off: the OpenNext adapter doesn't fully suppo
 
 ## Still placeholder
 
-- [ ] Phone, email, parking, transit and access details
-- [ ] Opening hours, services and prices
-- [ ] Reviews and the Google rating (marked "Sample")
-- [ ] Photos: every grey-beige box marked "Your photo" (`<Ph>` in the code)
-- [ ] Team names and bios, the About story, the privacy policy
-- [ ] Remove `<DemoBar />` from `app/layout.tsx` and the `robots` line in its `metadata` once everything is confirmed
+What is still missing, who provides it and when: see [`ROADMAP.md`](ROADMAP.md).
