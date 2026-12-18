@@ -18,18 +18,25 @@ export default function StaffBookings() {
   const [error, setError] = useState("");
   const [note, setNote] = useState("");
 
-  const load = useCallback(async () => {
+  const fetchRows = useCallback(async () => {
     const base = supabase.from("bookings").select("*");
     const q = view === "past"
       ? base.lt("appointment_date", today).gte("appointment_date", addDays(today, -60))
         .order("appointment_date", { ascending: false }).order("appointment_time", { ascending: false })
       : (view === "requested" ? base.eq("status", "requested") : base)
         .gte("appointment_date", today).order("appointment_date").order("appointment_time");
-    const { data, error } = await q.limit(200);
+    return q.limit(200);
+  }, [supabase, view, today]);
+  const show = useCallback(({ data, error }: { data: unknown[] | null; error: { message: string } | null }) => {
     setError(error?.message ?? "");
     setRows((data ?? []) as Booking[]);
-  }, [supabase, view, today]);
-  useEffect(() => { load(); }, [load]);
+  }, []);
+  const load = useCallback(async () => show(await fetchRows()), [fetchRows, show]);
+  useEffect(() => {
+    let live = true;
+    fetchRows().then((r) => { if (live) show(r); });
+    return () => { live = false; };
+  }, [fetchRows, show]);
 
   async function setStatus(b: Booking, status: BookingStatus) {
     if (status === b.status) return;

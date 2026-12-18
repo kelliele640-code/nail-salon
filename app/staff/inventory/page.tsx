@@ -23,16 +23,21 @@ export default function StaffInventory() {
   const [error, setError] = useState("");
   const [note, setNote] = useState("");
 
-  const load = useCallback(async () => {
-    const [i, s] = await Promise.all([
-      supabase.from("inventory_status").select("*").order("category").order("name"),
-      supabase.from("service_supplies").select("*"),
-    ]);
+  const fetchAll = useCallback(() => Promise.all([
+    supabase.from("inventory_status").select("*").order("category").order("name"),
+    supabase.from("service_supplies").select("*"),
+  ]), [supabase]);
+  const show = useCallback(([i, s]: Awaited<ReturnType<typeof fetchAll>>) => {
     setError(i.error?.message ?? s.error?.message ?? "");
     setItems((i.data ?? []) as InventoryItem[]);
     setSupplies((s.data ?? []) as ServiceSupply[]);
-  }, [supabase]);
-  useEffect(() => { load(); }, [load]);
+  }, []);
+  const load = useCallback(async () => show(await fetchAll()), [fetchAll, show]);
+  useEffect(() => {
+    let live = true;
+    fetchAll().then((r) => { if (live) show(r); });
+    return () => { live = false; };
+  }, [fetchAll, show]);
 
   const flash = (text: string) => { setNote(text); setError(""); };
   const fail = (text: string) => { setError(text); setNote(""); };
@@ -268,11 +273,16 @@ function LogServices({ items, supplies, isAdmin, reload, flash, fail }: Props & 
   const [logs, setLogs] = useState<ServiceLog[]>([]);
   const [busy, setBusy] = useState(false);
 
-  const loadLogs = useCallback(async () => {
+  const fetchLogs = useCallback(async () => {
     const { data } = await supabase.from("service_logs").select("*").order("performed_at", { ascending: false }).limit(30);
-    setLogs((data ?? []) as ServiceLog[]);
+    return (data ?? []) as ServiceLog[];
   }, [supabase]);
-  useEffect(() => { loadLogs(); }, [loadLogs]);
+  const loadLogs = useCallback(async () => setLogs(await fetchLogs()), [fetchLogs]);
+  useEffect(() => {
+    let live = true;
+    fetchLogs().then((r) => { if (live) setLogs(r); });
+    return () => { live = false; };
+  }, [fetchLogs]);
 
   const n = Math.max(1, Math.floor(Number(clients) || 1));
   const recipe = supplies.filter((s) => s.service_key === key);

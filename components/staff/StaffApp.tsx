@@ -41,19 +41,33 @@ export function StaffApp({ url, anonKey, children }: { url: string; anonKey: str
   }, [supabase]);
 
   const userId = session?.user.id;
-  const loadProfile = useCallback(async () => {
-    if (!userId) return;
+  const fetchProfile = useCallback(async () => {
+    if (!userId) return null;
     const { data } = await supabase.from("staff_profiles").select("*").eq("id", userId).maybeSingle();
-    setLoaded({ uid: userId, profile: data && data.active ? (data as StaffProfile) : null });
+    return { uid: userId, profile: data && data.active ? (data as StaffProfile) : null };
   }, [supabase, userId]);
+  const loadProfile = useCallback(async () => {
+    const r = await fetchProfile();
+    if (r) setLoaded(r);
+  }, [fetchProfile]);
   const profile = userId && loaded?.uid === userId ? loaded.profile : undefined;
-  const reloadStaff = useCallback(async () => {
+  const fetchStaff = useCallback(async () => {
     const { data } = await supabase.from("staff_profiles").select("*").order("display_name");
-    setStaff((data ?? []) as StaffProfile[]);
+    return (data ?? []) as StaffProfile[];
   }, [supabase]);
+  const reloadStaff = useCallback(async () => setStaff(await fetchStaff()), [fetchStaff]);
 
-  useEffect(() => { loadProfile(); }, [loadProfile]);
-  useEffect(() => { if (profile) reloadStaff(); }, [profile, reloadStaff]);
+  useEffect(() => {
+    let live = true;
+    fetchProfile().then((r) => { if (live && r) setLoaded(r); });
+    return () => { live = false; };
+  }, [fetchProfile]);
+  useEffect(() => {
+    if (!profile) return;
+    let live = true;
+    fetchStaff().then((r) => { if (live) setStaff(r); });
+    return () => { live = false; };
+  }, [profile, fetchStaff]);
 
   if (session === undefined || (session && profile === undefined)) return <Shell><p className="muted">Loading…</p></Shell>;
   if (!session) return <Shell><SignIn supabase={supabase} /></Shell>;

@@ -23,20 +23,27 @@ export default function StaffCalendar() {
   const [busy, setBusy] = useState(false);
   const days = Array.from({ length: 7 }, (_, i) => addDays(monday, i));
 
-  const load = useCallback(async () => {
+  const fetchWeek = useCallback(async () => {
     const sunday = addDays(monday, 6);
-    const [e, b] = await Promise.all([
+    return Promise.all([
       supabase.from("calendar_events").select("*")
         .lte("starts_at", salonToUtc(sunday, "23:59").toISOString())
         .gte("ends_at", salonToUtc(monday, "00:00").toISOString())
         .order("starts_at"),
       supabase.from("bookings").select("*").gte("appointment_date", monday).lte("appointment_date", sunday).order("appointment_time"),
     ]);
+  }, [supabase, monday]);
+  const show = useCallback(([e, b]: Awaited<ReturnType<typeof fetchWeek>>) => {
     setError(e.error?.message ?? b.error?.message ?? "");
     setEvents((e.data ?? []) as CalendarEvent[]);
     setBookings((b.data ?? []) as Booking[]);
-  }, [supabase, monday]);
-  useEffect(() => { load(); }, [load]);
+  }, []);
+  const load = useCallback(async () => show(await fetchWeek()), [fetchWeek, show]);
+  useEffect(() => {
+    let live = true;
+    fetchWeek().then((r) => { if (live) show(r); });
+    return () => { live = false; };
+  }, [fetchWeek, show]);
 
   const who = (id: string | null) => staff.find((s) => s.id === id)?.display_name;
   const canEdit = (e: CalendarEvent) => isAdmin || e.created_by === profile.id;
