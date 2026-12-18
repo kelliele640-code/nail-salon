@@ -87,6 +87,7 @@ From the blueprint. Most of these pages already exist with placeholder content; 
 - [ ] Shade Picker with the salon's real colours
 - [ ] Journal: real articles posted regularly
 - [ ] Booking: check for clashes between bookings
+- [ ] Staff back office at `/staff` (logins, calendar, bookings, inventory with automatic deduction): built on branch `staff-dashboard`, waiting for review. Then run `supabase/staff.sql`, turn off sign-ups, add `SUPABASE_PUBLISHABLE_KEY`, create the real staff logins
 
 ## M7. Loyalty (Phase 3), later
 

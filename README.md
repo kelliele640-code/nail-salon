@@ -60,6 +60,37 @@ Hours, services, prices, technicians, shades and contact details live in **[`lib
 
 Page text (reviews, FAQ, team bios, articles) is in each page's file under [`app/`](app/).
 
+## Staff back office (`/staff`)
+
+A private area for the salon team at **/staff** (not linked from the public site, hidden from search engines). Staff sign in with a **Staff ID and password** set by the owner; there is no Google sign-in.
+
+| Page | What it does |
+|---|---|
+| Today | Today's bookings, requests waiting for a yes, supplies to reorder |
+| Calendar | Week view. Online bookings appear automatically; staff add shifts, walk-ins, meetings, time off and reminders (Toronto time) |
+| Bookings | Online booking requests with client contact details. Change status: confirm, cancel, no-show, completed |
+| Inventory | Stock list, reorder list, logging services, usage per service, history of every change |
+| Team | Who can sign in. Owner/admin can change roles or switch someone off at once |
+| Account | Change your own password |
+
+**How stock goes down by itself.** Each service has a usage list (for example a Gel Manicure uses 1 pair of gloves, 1 file, 0.03 bottle of gel base…). When a booking is marked **Completed**, or a walk-in is logged under Inventory → Log services, the database takes those amounts off the stock. Un-completing a booking, or undoing a log, puts them back. The **Reorder list** flags an item when it is at or below its "warn at" level, or would run out before a new order arrives; the suggested amount covers the delivery time plus three weeks of use (based on the last 30 days), never less than the "fill back up to" level, rounded up to the pack size. The starter supplies and amounts in `supabase/staff.sql` are **examples** for the owner to correct.
+
+**Roles.** `owner` and `admin` can edit supplies, usage lists and the team list. `staff` can see everything, update bookings, use the calendar, log services, restock and count stock. Every rule is enforced in the database (Row Level Security), not just hidden in the page.
+
+### Setup (once)
+
+1. **Database.** In Supabase → SQL Editor, run [`supabase/staff.sql`](supabase/staff.sql) (after `schema.sql`). Safe to run again.
+2. **Turn off public sign-ups.** Supabase → Authentication → Sign In / Providers → switch off "Allow new users to sign up". Staff accounts are only made by the script below.
+3. **Publishable key at runtime.** Add `SUPABASE_PUBLISHABLE_KEY` to `vars` in `wrangler.jsonc` (Supabase → Project Settings → API Keys → publishable; safe to be public) and to `.env.local` for local use. `/staff` reads it on each request, so it doesn't need to exist at build time.
+4. **Staff logins.** Put the team in a CSV (`name,login_id,password,role`, exported from the private logins sheet; never commit it, `*.csv` is git-ignored) and run:
+
+   ```bash
+   node --env-file=.env.local scripts/staff-accounts.mjs staff.csv          # create new logins
+   node --env-file=.env.local scripts/staff-accounts.mjs staff.csv --reset  # also reset passwords of existing ones
+   ```
+
+   Staff then sign in at `/staff` with their Staff ID (for example `linh`) and must choose their own password the first time. Behind the scenes the ID is the email `linh@staff.pedinnailshoward.com`; no email is ever sent to it.
+
 ## Project layout
 
 | Path | What it is |
@@ -70,7 +101,10 @@ Page text (reviews, FAQ, team bios, articles) is in each page's file under [`app
 | `components/` | Header, footer, mobile bar, booking/contact/gift card forms, and other shared pieces |
 | `lib/salon.ts` | Salon data and helpers |
 | `lib/server/` | Supabase client, emails and input checks. Server only |
-| `supabase/schema.sql` | Database tables |
+| `supabase/schema.sql` | Database tables for the public forms |
+| `supabase/staff.sql` | Staff back office: logins, calendar, inventory, automatic stock deduction |
+| `app/staff/`, `components/staff/`, `lib/staff.ts` | The staff back office pages |
+| `scripts/staff-accounts.mjs` | Creates staff logins from a CSV |
 | `legacy/` | The old static HTML site, kept for reference. Not used by the app |
 
 `site.css` loads after Tailwind's utilities and wins where both style the same thing, so use Tailwind classes on new elements rather than to restyle existing ones.

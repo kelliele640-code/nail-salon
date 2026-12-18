@@ -1,0 +1,85 @@
+/* Staff back office. Everything is scoped to .staff-app so the public site's design is untouched. */
+
+/* Hide the public site's header, footer, draft notice and phone bar on staff pages. */
+body:has(.staff-app) > .demo,
+body:has(.staff-app) > .site-head,
+body:has(.staff-app) > footer,
+body:has(.staff-app) > .action-bar { display: none !important; }
+body:has(.staff-app) { background: var(--linen); }
+
+.staff-app { min-height: 100vh; font-size: 15px; line-height: 1.5; color: var(--ink); padding-bottom: 48px; }
+.staff-app h1, .staff-app h2, .staff-app h3 { font-family: var(--f-display); color: var(--ink); line-height: 1.15; margin: 0 0 .5em; }
+.staff-app h1 { font-size: 2rem; }
+.staff-app h2 { font-size: 1.5rem; }
+.staff-app h3 { font-size: 1.15rem; }
+.staff-app p { margin: 0 0 .75em; }
+.staff-app .muted { color: var(--taupe); }
+.staff-app .err { color: var(--closed); }
+.staff-app .ok { color: var(--open); }
+.staff-app code { font-size: .9em; background: var(--sand); padding: 0 .3em; border-radius: 3px; }
+
+.staff-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 20px;
+  padding-top: calc(14px + env(safe-area-inset-top, 0px)); background: var(--paper); border-bottom: 1px solid var(--line); }
+.staff-brand { font-family: var(--f-display); font-size: 1.35rem; text-decoration: none; color: var(--ink); }
+.staff-brand span { font-family: var(--f-body); font-size: .75rem; letter-spacing: .12em; text-transform: uppercase; color: var(--gold); margin-left: 6px; }
+.staff-user { display: flex; gap: 12px; align-items: center; color: var(--taupe); font-size: .9rem; }
+
+.staff-nav { display: flex; gap: 4px; overflow-x: auto; padding: 8px 16px; background: var(--paper); border-bottom: 1px solid var(--line); }
+.staff-nav a { padding: 8px 12px; border-radius: 999px; text-decoration: none; color: var(--taupe); white-space: nowrap; }
+.staff-nav a.on { background: var(--espresso); color: var(--on-dark); }
+
+.staff-body { max-width: 1160px; margin: 0 auto; padding: 20px; }
+.staff-app .grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+.staff-app .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.staff-app .between { justify-content: space-between; }
+.staff-app .card { background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 18px; margin-bottom: 16px; }
+.staff-app .card.narrow { max-width: 420px; margin: 40px auto; }
+.staff-app .stat { font-family: var(--f-display); font-size: 2.4rem; line-height: 1; color: var(--ink); }
+
+.staff-app label { display: flex; flex-direction: column; gap: 4px; font-size: .85rem; color: var(--taupe); margin-bottom: 12px; }
+.staff-app .row label { margin-bottom: 0; }
+.staff-app input, .staff-app select, .staff-app textarea {
+  font: inherit; font-size: 15px; color: var(--ink); background: #fff; border: 1px solid var(--line); border-radius: 6px; padding: 8px 10px; min-width: 0; }
+.staff-app input[type="checkbox"] { width: auto; }
+.staff-app textarea { min-height: 70px; }
+.staff-app .btn { font: inherit; font-size: 14px; cursor: pointer; border: 1px solid var(--espresso); background: var(--espresso);
+  color: var(--on-dark); border-radius: 999px; padding: 8px 16px; line-height: 1.2; text-decoration: none; display: inline-block; }
+.staff-app .btn.line { background: transparent; color: var(--espresso); }
+.staff-app .btn.small { padding: 4px 10px; font-size: 13px; }
+.staff-app .btn.danger { background: transparent; color: var(--closed); border-color: var(--closed); }
+.staff-app .btn:disabled { opacity: .5; cursor: default; }
+.staff-app button.link { font: inherit; background: none; border: 0; padding: 0; color: var(--espresso); text-decoration: underline; cursor: pointer; }
+
+.staff-app table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.staff-app th, .staff-app td { text-align: left; padding: 8px 6px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.staff-app th { font-weight: 500; color: var(--taupe); font-size: 12px; text-transform: uppercase; letter-spacing: .06em; }
+.staff-app td.num, .staff-app th.num { text-align: right; white-space: nowrap; }
+.staff-app .table-wrap { overflow-x: auto; }
+
+.staff-app .badge { display: inline-block; font-size: 12px; padding: 1px 8px; border-radius: 999px; background: var(--sand); color: var(--ink); white-space: nowrap; }
+.staff-app .badge.warn { background: #F4E3C1; color: #7A5518; }
+.staff-app .badge.ok { background: #DCEBDF; color: var(--open); }
+.staff-app .badge.bad { background: #F2D9D4; color: var(--closed); }
+.staff-app .badge.info { background: #E1E6EE; color: #33476A; }
+.staff-app tr.low td { background: #FBF1DF; }
+
+/* Calendar week */
+.staff-app .week { display: grid; grid-template-columns: repeat(7, minmax(130px, 1fr)); gap: 8px; overflow-x: auto; }
+.staff-app .day { background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 10px; min-height: 160px; }
+.staff-app .day.today { border-color: var(--gold); box-shadow: 0 0 0 1px var(--gold) inset; }
+.staff-app .day h3 { font-family: var(--f-body); font-size: .85rem; font-weight: 500; color: var(--taupe); margin-bottom: 8px; }
+.staff-app .ev { display: block; width: 100%; text-align: left; font: inherit; font-size: 13px; line-height: 1.3; border: 0; border-left: 3px solid var(--gold);
+  background: var(--linen); border-radius: 4px; padding: 6px 8px; margin-bottom: 6px; cursor: pointer; color: var(--ink); }
+.staff-app .ev small { display: block; color: var(--taupe); }
+.staff-app .ev.booking { border-left-color: var(--espresso); }
+.staff-app .ev.shift { border-left-color: var(--open); }
+.staff-app .ev.time_off { border-left-color: var(--closed); }
+.staff-app .ev.meeting { border-left-color: #5A6E96; }
+.staff-app .ev.reminder { border-left-color: #B08A2E; }
+.staff-app .ev.cancelled { opacity: .5; text-decoration: line-through; }
+
+@media (max-width: 760px) {
+  .staff-app .week { grid-template-columns: 1fr; }
+  .staff-app .day { min-height: 0; }
+  .staff-body { padding: 14px; }
+}

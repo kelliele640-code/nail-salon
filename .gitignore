@@ -33,3 +33,6 @@ npm-debug.log*
 
 # Private local notes (public repo: never commit)
 .AnhTuan/
+
+# Staff login lists (hold passwords)
+*.csv
