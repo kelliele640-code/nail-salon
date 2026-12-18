@@ -91,6 +91,14 @@ A private area for the salon team at **/staff** (not linked from the public site
 
    Staff then sign in at `/staff` with their Staff ID (for example `linh`) and must choose their own password the first time. Behind the scenes the ID is the email `linh@staff.pedinnailshoward.com`; no email is ever sent to it.
 
+   **Or invite by email** (no password written anywhere): first add `https://pedinnailshoward.com/staff` under Supabase → Authentication → URL Configuration → Redirect URLs, then run
+
+   ```bash
+   node --env-file=.env.local scripts/staff-accounts.mjs invite someone@gmail.com "Name" staff
+   ```
+
+   Supabase emails them a link. Opening it brings them to `/staff`, where they choose their password; after that they sign in with that email address. Invites still work with public sign-ups switched off.
+
 ## Project layout
 
 | Path | What it is |

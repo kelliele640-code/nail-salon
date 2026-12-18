@@ -138,7 +138,7 @@ function SignIn({ supabase }: { supabase: SupabaseClient }) {
   return (
     <form className="card narrow" onSubmit={submit}>
       <h2>Staff sign in</h2>
-      <label>Staff ID<input autoComplete="username" autoCapitalize="none" required value={login} onChange={(e) => setLogin(e.target.value)} placeholder="e.g. linh" /></label>
+      <label>Staff ID or email<input autoComplete="username" autoCapitalize="none" required value={login} onChange={(e) => setLogin(e.target.value)} placeholder="e.g. linh" /></label>
       <label>Password<input type="password" autoComplete="current-password" required value={password} onChange={(e) => setPassword(e.target.value)} /></label>
       {error && <p className="err">{error}</p>}
       <button className="btn" disabled={busy}>{busy ? "Signing in…" : "Sign in"}</button>

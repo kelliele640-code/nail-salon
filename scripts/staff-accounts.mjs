@@ -11,18 +11,36 @@
 // role is owner, admin or staff. login_id: letters, numbers, dot, dash or underscore; staff type it to sign in.
 // Needs NEXT_PUBLIC_SUPABASE_URL and SUPABASE_SECRET_KEY. Never commit the CSV: it holds passwords (*.csv is git-ignored).
 // Everyone created or reset here must choose their own password the first time they sign in.
+//
+//   node --env-file=.env.local scripts/staff-accounts.mjs invite someone@gmail.com "Kelly" [staff|admin|owner]
+// Invite by email instead: Supabase emails a link, the person opens it and picks their own password on
+// /staff. No password is written anywhere. They sign in with that email address.
 
 import { readFileSync } from "node:fs";
 import { createClient } from "@supabase/supabase-js";
 
 const DOMAIN = "staff.pedinnailshoward.com"; // keep in sync with STAFF_LOGIN_DOMAIN in lib/staff.ts
-const [file, flag] = process.argv.slice(2);
+const [file, flag, ...rest] = process.argv.slice(2);
 if (!file) { console.error("Usage: node --env-file=.env.local scripts/staff-accounts.mjs staff.csv [--reset]"); process.exit(1); }
 const reset = flag === "--reset";
 
 const url = process.env.NEXT_PUBLIC_SUPABASE_URL, key = process.env.SUPABASE_SECRET_KEY;
 if (!url || !key) { console.error("Set NEXT_PUBLIC_SUPABASE_URL and SUPABASE_SECRET_KEY (e.g. in .env.local)."); process.exit(1); }
 const supabase = createClient(url, key, { auth: { persistSession: false, autoRefreshToken: false } });
+const SITE = process.env.SITE_URL || "https://pedinnailshoward.com";
+
+if (file === "invite") {
+  const email = (flag || "").trim().toLowerCase(), name = (rest[0] || "").trim(), role = (rest[1] || "staff").trim().toLowerCase();
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email) || !name) { console.error('Usage: ... invite someone@gmail.com "Name" [staff|admin|owner]'); process.exit(1); }
+  if (!["owner", "admin", "staff"].includes(role)) { console.error("role must be owner, admin or staff"); process.exit(1); }
+  const { data, error } = await supabase.auth.admin.inviteUserByEmail(email, { redirectTo: `${SITE}/staff`, data: { name } });
+  if (error) { console.error(`Could not invite ${email}: ${error.message}`); process.exit(1); }
+  const { error: e2 } = await supabase.from("staff_profiles")
+    .upsert({ id: data.user.id, login_id: email, display_name: name, role, active: true, must_change_password: true });
+  if (e2) { console.error(`Invited ${email}, but the staff profile failed: ${e2.message}`); process.exit(1); }
+  console.log(`Invited ${email} (${role}). They open the email link, choose a password on ${SITE}/staff, then sign in with this email.`);
+  process.exit(0);
+}
 
 function parseCsv(text) {
   const rows = [];
